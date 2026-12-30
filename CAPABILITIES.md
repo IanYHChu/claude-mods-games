@@ -6,8 +6,8 @@ The code each mod loads passes a static check: it imports only `claude-code` and
 
 ## mah-jong
 
-- Source: github `IanYHChu/mah-jong` @ `9b751d20d6cc60c6c589e9fe58c87c83efb4bcd2`
-- Code loaded: `hooks/hand.ts`, `hooks/register.tsx`, `hooks/score.ts`, `hooks/table.ts`, `hooks/tiles.ts`
+- Source: github `IanYHChu/mah-jong` @ `72dbc53570f12a65d47558534dff339b5bd8aaa7`
+- Code loaded: `hooks/hand.ts`, `hooks/register.tsx`, `hooks/score.ts`, `hooks/seat.ts`, `hooks/table.ts`, `hooks/tiles.ts`
 - Other components: none
 
 ### Hooks
@@ -26,16 +26,19 @@ The code each mod loads passes a static check: it imports only `claude-code` and
 |---|---|
 | `$.clock.after` | ordinary |
 | `$.clock.every` | ordinary |
+| `$.clock.now` | ordinary |
 | `$.command.register` | ordinary |
 | `$.state.get` | ordinary |
 | `$.state.set` | ordinary |
+| `$.store.get` | ordinary |
+| `$.store.set` | ordinary |
 | `$.ui.focus` | ordinary |
 | `$.ui.resolve` | ordinary |
 
 ## hold-em
 
-- Source: github `IanYHChu/hold-em` @ `e8f266db58454e5f9a81fc12c2c0d1231b948ea3`
-- Code loaded: `hooks/bot.ts`, `hooks/cards.ts`, `hooks/eval.ts`, `hooks/register.tsx`, `hooks/table.ts`
+- Source: github `IanYHChu/hold-em` @ `0e802f6f65ad9a311ab5a88a6e78fd73e1a15219`
+- Code loaded: `hooks/bot.ts`, `hooks/cards.ts`, `hooks/eval.ts`, `hooks/register.tsx`, `hooks/seat.ts`, `hooks/table.ts`
 - Other components: none
 
 ### Hooks
@@ -52,16 +55,19 @@ The code each mod loads passes a static check: it imports only `claude-code` and
 | Item | What it means |
 |---|---|
 | `$.clock.every` | ordinary |
+| `$.clock.now` | ordinary |
 | `$.command.register` | ordinary |
 | `$.state.get` | ordinary |
 | `$.state.set` | ordinary |
+| `$.store.get` | ordinary |
+| `$.store.set` | ordinary |
 | `$.ui.resolve` | ordinary |
 
 ## code-quest
 
-- Source: npm `code-quest-cli@0.2.0`
-- npm provenance: none (registry signature verified only)
-- Code loaded: `data/affixes.ts`, `data/items.ts`, `data/monsters.ts`, `hooks/game.ts`, `hooks/loot.ts`, `hooks/nudge.ts`, `hooks/register.tsx`, `quest-analyze.mjs`, `quest-config.mjs`, `quest-rules.mjs`
+- Source: npm `code-quest-cli@0.3.0`
+- npm provenance: verified, built from `https://github.com/IanYHChu/code-quest-cli@refs/tags/v0.3.0` @ `4a9086580c1c4fb6ada629dde27132e9cb78efe4`
+- Code loaded: `data/affixes.ts`, `data/items.ts`, `data/monsters.ts`, `hooks/game.ts`, `hooks/loot.ts`, `hooks/nudge.ts`, `hooks/register.tsx`, `hooks/seat.ts`, `quest-analyze.mjs`, `quest-config.mjs`, `quest-rules.mjs`
 - Other components: none
 
 ### Hooks
@@ -82,6 +88,7 @@ The code each mod loads passes a static check: it imports only `claude-code` and
 | Item | What it means |
 |---|---|
 | `$.clock.every` | ordinary |
+| `$.clock.now` | ordinary |
 | `$.command.register` | ordinary |
 | `$.process.run` | **runs local programs** |
 | `$.state.get` | ordinary |
