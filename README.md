@@ -13,7 +13,7 @@ Claude Code 2.1.290 or later. Mods shipped in 2.1.287, and the releases after it
 games rely on: installed mods loading in the first session after an upgrade, the right-hand side of
 the band drawing under its `[-]`, and redraws stalling on long text in symbols or CJK. Both the
 stable and the latest release channels have them. Check with `claude --version`, update with
-`claude update`.
+`claude update`. code-quest needs 2.1.333 or later.
 
 ## Install
 
@@ -45,6 +45,10 @@ Start a new session and the game appears above the prompt.
 | [hold-em](https://github.com/IanYHChu/hold-em) | A six-player Texas Hold'em Sit & Go against five bots, with side pots, rising blinds and finishing places | `claude plugin install hold-em@claude-mods-games` |
 | [code-quest](https://github.com/IanYHChu/code-quest-cli) | A gear-driven roguelike: the smells in the code Claude reads become the monsters, and Claude's tool calls drive the run | `claude plugin install code-quest@claude-mods-games` |
 
+You can install several. One shows at a time, so their keys don't clash: run a game's command
+(`/mj`, `/holdem`, `/cq`) to switch to it, and the others wait where they were. A new session opens
+with the game you played last.
+
 ## Security
 
 Claude Code mods are not sandboxed: once installed, a mod runs inside the Claude Code process with
@@ -61,6 +65,7 @@ keep a compromised upstream from reaching you.
     shell-command hooks
   - the code a mod loads imports only `claude-code` and its own files, and touches no globals such
     as `process`, `fetch`, `require` or `eval`, so everything it does goes through the Mods API
+  - each game gives way to every other game listed here, so that only one shows at a time
   - the hooks and API calls that `claude plugin validate` reports for each mod match
     [CAPABILITIES.md](CAPABILITIES.md)
 - **Capability list.** [CAPABILITIES.md](CAPABILITIES.md) lists the hooks each mod registers and the
@@ -87,11 +92,19 @@ claude plugin marketplace update claude-mods-games
 ## Maintaining: bumping a game
 
 1. In `.claude-plugin/marketplace.json`, change the game's `sha` (GitHub) or `version` (npm) to the
-   new release.
+   new release. The release needs a new `version` in its `plugin.json`: installed copies update only
+   when that changes.
 2. Run `npm ci && npm run check-mods`. When the checks pass, it rewrites CAPABILITIES.md (needs
    `claude` installed).
 3. Open a pull request with both files, link the compare view between the old and new versions in
    the description, and review the CAPABILITIES.md diff before merging.
+
+## Maintaining: adding a game
+
+A game gives way only to the games it knows. Copy `hooks/seat.ts` from a listed game into the new one
+(its `ME` and `MINE` name the game), add the new game to the list in every other game's `seat.ts` and
+type contract, then list it here and bump all of them in one pull request. The checks fail while any
+game is missing another.
 
 ## License
 

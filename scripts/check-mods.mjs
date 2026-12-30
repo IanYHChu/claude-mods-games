@@ -11,6 +11,8 @@
 //   - it ships install scripts or runtime dependencies
 //   - it declares MCP or LSP servers, or shell-command hooks (processes outside the Mods API)
 //   - `claude plugin validate` fails
+//   - it doesn't publish its `seat`, or doesn't read every other game's: the games share the band above
+//     the prompt and the same keys, so each gives way to the one called up last (its hooks/seat.ts)
 //   - code loaded by its mod modules imports anything but `claude-code` and its own files, or
 //     reaches for Node/browser globals (process, fetch, require, eval, ...) that would bypass
 //     the Mods API. Everything a mod does then goes through `$`, which `claude plugin validate`
@@ -210,17 +212,31 @@ function validate(dir, fail) {
     out = run('claude', ['plugin', 'validate', dir])
   } catch (e) {
     fail(`claude plugin validate failed:\n${e.stdout}${e.stderr}`)
-    return { hooks: [], calls: [] }
+    return { hooks: [], calls: [], reads: [], writes: [] }
   }
   const hooks = new Set()
   const calls = new Set()
+  const reads = new Set()
+  const writes = new Set()
   for (const line of out.split('\n')) {
+    const state = /❯ \S+ state (reads|writes): (.*)$/.exec(line)
+    if (state) for (const item of splitTop(state[2])) (state[1] === 'reads' ? reads : writes).add(item.replace(/ \(.*\)$/, ''))
     const m = /❯ \S+ (hooks|calls): (.*)$/.exec(line)
     if (!m) continue
     // "(via helper)" and "(default matcher key: plugin)" say how, not what
     for (const item of splitTop(m[2])) (m[1] === 'hooks' ? hooks : calls).add(item.replace(/ \((via|default matcher keys?:) [^)]*\)$/, ''))
   }
-  return { hooks: [...hooks].sort(), calls: [...calls].sort() }
+  return { hooks: [...hooks].sort(), calls: [...calls].sort(), reads: [...reads], writes: [...writes] }
+}
+
+// one game at a time: each publishes its seat and reads every other listed game's
+function seatProblems(name, { reads, writes }, names) {
+  const problems = []
+  if (!writes.includes(`${name}.seat`)) problems.push(`doesn't publish its seat (\`${name}.seat\` in $.state)`)
+  for (const other of names) {
+    if (other !== name && !reads.includes(`${other}.seat`)) problems.push(`doesn't give way to ${other} (never reads \`${other}.seat\`)`)
+  }
+  return problems
 }
 
 // split "a, b{x=1, y=2} (k: x, y), c" on the commas outside braces and parentheses
@@ -420,7 +436,8 @@ for (const entry of marketplace.plugins) {
     checkPackage(dir, fail)
     const { modules, extras } = components(dir, fail)
     if (!modules.length) fail('has no mod modules')
-    const { hooks, calls } = validate(dir, fail)
+    const { hooks, calls, ...state } = validate(dir, fail)
+    seatProblems(entry.name, state, marketplace.plugins.map(p => p.name)).forEach(fail)
     const { problems, files } = guard(modules, dir)
     problems.forEach(fail)
     results.push({ ...info, extras, hooks, calls, files })
