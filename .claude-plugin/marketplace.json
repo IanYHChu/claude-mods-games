@@ -10,7 +10,7 @@
       "source": {
         "source": "github",
         "repo": "IanYHChu/mah-jong",
-        "sha": "9b751d20d6cc60c6c589e9fe58c87c83efb4bcd2"
+        "sha": "72dbc53570f12a65d47558534dff339b5bd8aaa7"
       },
       "description": "Taiwanese 16-tile mahjong against three bots, played above the Claude Code prompt.",
       "author": {
@@ -24,7 +24,7 @@
       "source": {
         "source": "github",
         "repo": "IanYHChu/hold-em",
-        "sha": "e8f266db58454e5f9a81fc12c2c0d1231b948ea3"
+        "sha": "0e802f6f65ad9a311ab5a88a6e78fd73e1a15219"
       },
       "description": "A six-player Texas Hold'em Sit & Go against five bots, played above the Claude Code prompt.",
       "author": {
@@ -38,7 +38,7 @@
       "source": {
         "source": "npm",
         "package": "code-quest-cli",
-        "version": "0.2.0"
+        "version": "0.3.0"
       },
       "description": "A gear-driven roguelike that plays itself above the Claude Code prompt: your code's smells breed the monsters, Claude's work drives the run.",
       "author": {
